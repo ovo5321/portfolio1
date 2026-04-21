@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-page-bg: #FFFFFF;
+  --color-text-main: #333333;
+  --color-text-muted: #888888;
+}
+
+@layer base {
+  body {
+    @apply bg-page-bg text-text-main font-sans antialiased overflow-hidden selection:bg-pink-100;
+    /* Clean white canvas with subtle dotted pattern */
+    background-image: radial-gradient(#F0F0F0 1px, transparent 1px);
+    background-size: 32px 32px;
+    /* Custom cursor setup */
+    @media (min-width: 769px) {
+      cursor: none;
+    }
+  }
+
+  @media (min-width: 769px) {
+    button, a, .cursor-pointer, [role="button"] {
+      cursor: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Subtle shadow for button images */
+  .button-img-shadow {
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.08));
+  }
+
+  /* Wiggle keyframes for a loose sewing button feel */
+  @keyframes wiggle-small {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-3deg); }
+    75% { transform: rotate(3deg); }
+  }
+
+  .animate-wiggle-hover:hover {
+    animation: wiggle-small 0.3s ease-in-out infinite;
+  }
+
+  .clean-modal {
+    @apply bg-white/95 backdrop-blur-xl rounded-[2.5rem] border border-gray-100 shadow-2xl overflow-hidden flex flex-col;
+  }
+}
+/* Custom easing for button interactions */
+.wiggle-hover {
+  animation: none;
+}
+
+.wiggle-hover:hover {
+  animation: wiggle 0.6s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+/* Standard scrollbar hiding */
+::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
